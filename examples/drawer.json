@@ -1,0 +1,156 @@
+{
+    "shelves": [
+        {
+            "title": "Best sellers",
+            "count": 20,
+            "url": "?shelf=best-sellers",
+            "products": [
+                {
+                    "id": "pea-coat",
+                    "name": "Oversized Double-Breasted Pea Coat, Black",
+                    "url": "?product=pea-coat",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/pea-coat.jpg",
+                    "price": "2.299,90 TL"
+                },
+                {
+                    "id": "baggy-trousers",
+                    "name": "Baggy Fit Trousers, Black",
+                    "url": "?product=baggy-trousers",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/baggy-trousers.jpg",
+                    "price": "1.299,90 TL"
+                },
+                {
+                    "id": "wool-coat",
+                    "name": "Oversized Italian Wool Coat, Black",
+                    "url": "?product=wool-coat",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/wool-coat.jpg",
+                    "price": "2.199,90 TL"
+                },
+                {
+                    "id": "henley-jumper",
+                    "name": "Soft Henley Jumper, Ecru",
+                    "url": "?product=henley-jumper",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/henley-jumper.jpg",
+                    "price": "1.699,90 TL"
+                },
+                {
+                    "id": "polo-jumper",
+                    "name": "Oversized Embroidered Polo Jumper, Black",
+                    "url": "?product=polo-jumper",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/polo-jumper.jpg",
+                    "price": "1.499,90 TL"
+                }
+            ]
+        },
+        {
+            "title": "On sale",
+            "count": 13,
+            "url": "?shelf=on-sale",
+            "products": [
+                {
+                    "id": "relaxed-trousers-brown",
+                    "name": "Elastic-Waist Baggy Trousers, Brown",
+                    "url": "?product=relaxed-trousers-brown",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/relaxed-trousers-brown.jpg",
+                    "price": "699,00 TL",
+                    "was": "1.299,90 TL",
+                    "badge": "-46%"
+                },
+                {
+                    "id": "padded-jacket-navy",
+                    "name": "Relaxed Padded Jacket, Navy",
+                    "url": "?product=padded-jacket-navy",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-navy.jpg",
+                    "price": "1.849,90 TL",
+                    "was": "2.999,90 TL",
+                    "badge": "-38%"
+                },
+                {
+                    "id": "relaxed-trousers-beige",
+                    "name": "Elastic-Waist Baggy Trousers, Beige",
+                    "url": "?product=relaxed-trousers-beige",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/relaxed-trousers-beige.jpg",
+                    "price": "699,00 TL",
+                    "was": "1.299,90 TL",
+                    "badge": "-46%"
+                },
+                {
+                    "id": "padded-jacket-brown",
+                    "name": "Relaxed Padded Jacket, Brown",
+                    "url": "?product=padded-jacket-brown",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-brown.jpg",
+                    "price": "1.849,90 TL",
+                    "was": "2.999,90 TL",
+                    "badge": "-38%"
+                }
+            ]
+        },
+        {
+            "title": "New in",
+            "note": "Just arrived",
+            "url": "?shelf=new-in",
+            "products": [
+                {
+                    "id": "padded-jacket-brown",
+                    "name": "Relaxed Padded Jacket, Brown",
+                    "url": "?product=padded-jacket-brown",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-brown.jpg",
+                    "price": "1.849,90 TL",
+                    "was": "2.999,90 TL",
+                    "badge": "-38%"
+                },
+                {
+                    "id": "henley-jumper",
+                    "name": "Soft Henley Jumper, Ecru",
+                    "url": "?product=henley-jumper",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/henley-jumper.jpg",
+                    "price": "1.699,90 TL"
+                },
+                {
+                    "id": "padded-jacket-navy",
+                    "name": "Relaxed Padded Jacket, Navy",
+                    "url": "?product=padded-jacket-navy",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-navy.jpg",
+                    "price": "1.849,90 TL",
+                    "was": "2.999,90 TL",
+                    "badge": "-38%"
+                },
+                {
+                    "id": "polo-jumper",
+                    "name": "Oversized Embroidered Polo Jumper, Black",
+                    "url": "?product=polo-jumper",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/polo-jumper.jpg",
+                    "price": "1.499,90 TL"
+                }
+            ]
+        },
+        {
+            "title": "Complete the look",
+            "count": 12,
+            "url": "?shelf=complete-the-look",
+            "products": [
+                {
+                    "id": "chain-bracelet",
+                    "name": "Fine Chain Bracelet, Silver",
+                    "url": "?product=chain-bracelet",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/chain-bracelet.jpg",
+                    "price": "99,90 TL"
+                },
+                {
+                    "id": "square-belt",
+                    "name": "Slim Square-Buckle Belt, Black",
+                    "url": "?product=square-belt",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/square-belt.jpg",
+                    "price": "249,90 TL"
+                },
+                {
+                    "id": "link-bracelet",
+                    "name": "Steel Cord Bracelet, Silver",
+                    "url": "?product=link-bracelet",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/link-bracelet.jpg",
+                    "price": "399,90 TL"
+                }
+            ]
+        }
+    ]
+}

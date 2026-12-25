@@ -1,0 +1,61 @@
+{
+    "name": "@plusguard/product-drawer",
+    "version": "1.0.0",
+    "description": "A product drawer for online stores: a tab at the edge of the screen opens shelves to swipe — best sellers, sale, new in, complete the look — with add to cart on each card. Opens by itself only if you ask: after a while and a scroll, once a visit. Your store's own products.",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./index.css": "./index.css"
+    },
+    "files": [
+        "dist",
+        "index.ts",
+        "index.css",
+        "README.md",
+        "LICENSE"
+    ],
+    "sideEffects": [
+        "*.css"
+    ],
+    "scripts": {
+        "build": "npx -p typescript tsc index.ts --outDir dist --declaration --target es2020 --module es2020 --lib dom,dom.iterable,es2020 --strict"
+    },
+    "peerDependencies": {
+        "@plusguard/sidebar": ">=1.0.2",
+        "@plusguard/skeleton": ">=2.0.0",
+        "@plusguard/target-functions": ">=3.3.0"
+    },
+    "peerDependenciesMeta": {
+        "@plusguard/skeleton": {
+            "optional": true
+        }
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "license": "MIT",
+    "author": "PlusGuard",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/omisilli/product-drawer.git"
+    },
+    "keywords": [
+        "product-drawer",
+        "recommendations",
+        "best-sellers",
+        "quick-add",
+        "add-to-cart",
+        "drawer",
+        "side-panel",
+        "bottom-sheet",
+        "ecommerce",
+        "target-functions",
+        "react",
+        "vanilla"
+    ]
+}

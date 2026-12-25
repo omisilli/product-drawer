@@ -1,0 +1,238 @@
+/*
+ * The example's own look — the site's part: the page, the clothes, the
+ * switches. Shared by the static example and the React one, so both look
+ * the same. A site's colours are the variables at the top; the drawer takes
+ * its own from --pg-product-drawer-… here.
+ */
+
+:root {
+    --bg: #f6f5f2;
+    --surface: #ffffff;
+    --fg: #23211d;
+    --muted: #6d6a63;
+    --line: rgba(35, 33, 29, 0.14);
+    --brand: #23211d;
+    --brand-ink: #ffffff;
+    --accent: #c6030f;
+    --pg-product-drawer-ground: #ffffff;
+    --pg-product-drawer-ink: #23211d;
+    --pg-product-drawer-tab-ground: #23211d;
+    --pg-product-drawer-tab-ink: #ffffff;
+    color-scheme: light;
+}
+:root[data-scheme="dark"] {
+    --bg: #131210;
+    --surface: #1e1c19;
+    --fg: #ece8e1;
+    --muted: #a39d92;
+    --line: rgba(236, 232, 225, 0.14);
+    --brand: #ece8e1;
+    --brand-ink: #131210;
+    --accent: #ff6b6b;
+    --pg-product-drawer-ground: #1e1c19;
+    --pg-product-drawer-ink: #ece8e1;
+    --pg-product-drawer-tab-ground: #ece8e1;
+    --pg-product-drawer-tab-ink: #131210;
+    color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+    margin: 0;
+    padding: 0;
+}
+ul {
+    list-style: none;
+}
+body {
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    color: var(--fg);
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+}
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+a {
+    color: inherit;
+}
+/* No ring when pressed; the keyboard's focus keeps one. */
+:focus:not(:focus-visible) {
+    outline: none;
+}
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+code {
+    font-size: 0.85em;
+    padding: 0.1em 0.35em;
+    border-radius: 0.3em;
+    background: var(--line);
+}
+/* A picture's box: the ratio is the box's, the picture fills it. */
+.pg-imageGroup {
+    display: flex;
+    overflow: hidden;
+    aspect-ratio: 2 / 3;
+    background: var(--line);
+}
+.pg-imageGroup img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- The page ---------- */
+.page {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 2.5rem 1rem 8rem;
+    display: grid;
+    gap: 3rem;
+}
+.intro {
+    display: grid;
+    gap: 1rem;
+}
+h1 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+h2 {
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+section {
+    display: grid;
+    gap: 1rem;
+}
+section > p,
+.intro > p {
+    max-width: 44rem;
+    color: var(--muted);
+}
+.note {
+    font-size: 0.875rem;
+}
+.notice {
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    color: var(--brand-ink);
+    background: var(--brand);
+}
+
+/* ---------- Switches ---------- */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+.row > span {
+    margin-right: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+.row button,
+.row a {
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    text-decoration: none;
+    background: var(--surface);
+}
+.row [aria-pressed="true"],
+.row [aria-current="true"] {
+    color: var(--brand-ink);
+    background: var(--brand);
+    border-color: var(--brand);
+}
+.row .act {
+    color: #ffffff;
+    background: #c6030f;
+    border-color: #c6030f;
+}
+@media (hover: hover) {
+    .row button:hover,
+    .row a:hover {
+        border-color: var(--fg);
+    }
+}
+.status {
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+@media (min-width: 48rem) {
+    .page {
+        padding-inline: 1.5rem;
+    }
+}
+
+/* ---------- The clothes ---------- */
+.clothes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+}
+.clothes a {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    text-decoration: none;
+}
+.clothes .pg-imageGroup {
+    border-radius: 0.75rem;
+}
+.clothes small {
+    color: var(--muted);
+}
+@media (min-width: 48rem) {
+    .clothes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (min-width: 64rem) {
+    .clothes {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* ---------- The colour scheme ---------- */
+.scheme {
+    display: inline-flex;
+    justify-self: start;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+}
+.scheme button {
+    padding: 0.3rem 0.8rem;
+    border: 0;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    background: none;
+}
+.scheme [aria-pressed="true"] {
+    color: var(--brand-ink);
+    background: var(--brand);
+}

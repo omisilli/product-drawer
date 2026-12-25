@@ -1,0 +1,156 @@
+{
+    "shelves": [
+        {
+            "title": "En çok satanlar",
+            "count": 20,
+            "url": "?shelf=best-sellers",
+            "products": [
+                {
+                    "id": "pea-coat",
+                    "name": "Oversize Kruvaze Kaban Siyah",
+                    "url": "?product=pea-coat",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/pea-coat.jpg",
+                    "price": "2.299,90 TL"
+                },
+                {
+                    "id": "baggy-trousers",
+                    "name": "Baggy Fit Kumaş Pantolon Siyah",
+                    "url": "?product=baggy-trousers",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/baggy-trousers.jpg",
+                    "price": "1.299,90 TL"
+                },
+                {
+                    "id": "wool-coat",
+                    "name": "Oversize İtalyan Kaşe Kaban Siyah",
+                    "url": "?product=wool-coat",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/wool-coat.jpg",
+                    "price": "2.199,90 TL"
+                },
+                {
+                    "id": "henley-jumper",
+                    "name": "Henley Yaka Yumuşak Dokulu Triko Kazak Ekru",
+                    "url": "?product=henley-jumper",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/henley-jumper.jpg",
+                    "price": "1.699,90 TL"
+                },
+                {
+                    "id": "polo-jumper",
+                    "name": "Oversize Nakışlı Polo Yaka Triko Kazak Siyah",
+                    "url": "?product=polo-jumper",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/polo-jumper.jpg",
+                    "price": "1.499,90 TL"
+                }
+            ]
+        },
+        {
+            "title": "Kaçırılmayacak indirimler",
+            "count": 13,
+            "url": "?shelf=on-sale",
+            "products": [
+                {
+                    "id": "relaxed-trousers-brown",
+                    "name": "Baggy Fit Beli Lastikli Pantolon Kahverengi",
+                    "url": "?product=relaxed-trousers-brown",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/relaxed-trousers-brown.jpg",
+                    "price": "699,00 TL",
+                    "was": "1.299,90 TL",
+                    "badge": "%46"
+                },
+                {
+                    "id": "padded-jacket-navy",
+                    "name": "Relax Fit Dolgulu Teknik Ceket Lacivert",
+                    "url": "?product=padded-jacket-navy",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-navy.jpg",
+                    "price": "1.849,90 TL",
+                    "was": "2.999,90 TL",
+                    "badge": "%38"
+                },
+                {
+                    "id": "relaxed-trousers-beige",
+                    "name": "Baggy Fit Beli Lastikli Pantolon Bej",
+                    "url": "?product=relaxed-trousers-beige",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/relaxed-trousers-beige.jpg",
+                    "price": "699,00 TL",
+                    "was": "1.299,90 TL",
+                    "badge": "%46"
+                },
+                {
+                    "id": "padded-jacket-brown",
+                    "name": "Relax Fit Dolgulu Teknik Ceket Kahverengi",
+                    "url": "?product=padded-jacket-brown",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-brown.jpg",
+                    "price": "1.849,90 TL",
+                    "was": "2.999,90 TL",
+                    "badge": "%38"
+                }
+            ]
+        },
+        {
+            "title": "Yeni gelenler",
+            "note": "En son gelenler",
+            "url": "?shelf=new-in",
+            "products": [
+                {
+                    "id": "padded-jacket-brown",
+                    "name": "Relax Fit Dolgulu Teknik Ceket Kahverengi",
+                    "url": "?product=padded-jacket-brown",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-brown.jpg",
+                    "price": "1.849,90 TL",
+                    "was": "2.999,90 TL",
+                    "badge": "%38"
+                },
+                {
+                    "id": "henley-jumper",
+                    "name": "Henley Yaka Yumuşak Dokulu Triko Kazak Ekru",
+                    "url": "?product=henley-jumper",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/henley-jumper.jpg",
+                    "price": "1.699,90 TL"
+                },
+                {
+                    "id": "padded-jacket-navy",
+                    "name": "Relax Fit Dolgulu Teknik Ceket Lacivert",
+                    "url": "?product=padded-jacket-navy",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-navy.jpg",
+                    "price": "1.849,90 TL",
+                    "was": "2.999,90 TL",
+                    "badge": "%38"
+                },
+                {
+                    "id": "polo-jumper",
+                    "name": "Oversize Nakışlı Polo Yaka Triko Kazak Siyah",
+                    "url": "?product=polo-jumper",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/polo-jumper.jpg",
+                    "price": "1.499,90 TL"
+                }
+            ]
+        },
+        {
+            "title": "Kombini tamamla",
+            "count": 12,
+            "url": "?shelf=complete-the-look",
+            "products": [
+                {
+                    "id": "chain-bracelet",
+                    "name": "İnce Zincir Çelik Bileklik Gümüş",
+                    "url": "?product=chain-bracelet",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/chain-bracelet.jpg",
+                    "price": "99,90 TL"
+                },
+                {
+                    "id": "square-belt",
+                    "name": "İnce Kare Tokalı Kemer Siyah",
+                    "url": "?product=square-belt",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/square-belt.jpg",
+                    "price": "249,90 TL"
+                },
+                {
+                    "id": "link-bracelet",
+                    "name": "Çelik Kordon Bileklik Gümüş",
+                    "url": "?product=link-bracelet",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/link-bracelet.jpg",
+                    "price": "399,90 TL"
+                }
+            ]
+        }
+    ]
+}

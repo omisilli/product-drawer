@@ -1,0 +1,550 @@
+/*
+ * product-drawer — the CSS half: the tab, the drawer, its shelves and cards.
+ * After @plusguard/target-functions' and @plusguard/sidebar's stylesheets;
+ * @plusguard/skeleton's draws the grey cards while the products load.
+ *
+ * On a phone the drawer comes from the bottom, the screen's width; from
+ * 48rem on it floats at its side, a little off the edges.
+ *
+ * Variables, on the drawer, the tab, or anywhere above them (media queries
+ * welcome):
+ *
+ *   --pg-product-drawer-width       from 48rem on (25rem)
+ *   --pg-product-drawer-height      on a phone (85dvh)
+ *   --pg-product-drawer-inset       off the edges, from 48rem on (1rem;
+ *                                   0px: against them)
+ *   --pg-product-drawer-radius      its corners (1.25rem)
+ *   --pg-product-drawer-pad         room at its sides (1.25rem)
+ *   --pg-product-drawer-card        a card's width (42% of the row: two and
+ *                                   the start of a third)
+ *   --pg-product-drawer-gap         between cards (0.75rem)
+ *   --pg-product-drawer-ratio       the pictures' (2 / 3)
+ *   --pg-product-drawer-ground      the drawer's ground (Canvas)
+ *   --pg-product-drawer-ink         its words (CanvasText)
+ *   --pg-product-drawer-accent      the badge, and what failed (#c6030f)
+ *   --pg-product-drawer-tab-ground  the tab (CanvasText)
+ *   --pg-product-drawer-tab-ink     what is on it (Canvas)
+ *   --pg-product-drawer-tab-top     where it is on the edge (50%)
+ *
+ * How fast it comes, the backdrop's shade and the layer are the sidebar's:
+ * --pg-sidebar-duration, --pg-sidebar-shade, --pg-sidebar-layer.
+ */
+
+/* ---------- The drawer: sidebar's panel, with these settings ---------- */
+
+/* It belongs on a computer too. */
+[data-pg-product-drawer],
+[data-pg-product-drawer-backdrop] {
+    --pg-target-stay-closed: false;
+}
+
+[data-pg-product-drawer][data-pg-sidebar] {
+    --_pad: var(--pg-product-drawer-pad, 1.25rem);
+    --_inset: var(--pg-product-drawer-inset, 1rem);
+    --_soft: color-mix(in srgb, currentColor 8%, transparent);
+    --_line: color-mix(in srgb, currentColor 14%, transparent);
+    --_quiet: color-mix(in srgb, currentColor 65%, transparent);
+    --pg-sidebar-from: bottom;
+    --pg-sidebar-height: var(--pg-product-drawer-height, 85dvh);
+    color: var(--pg-product-drawer-ink, CanvasText);
+    background: var(--pg-product-drawer-ground, Canvas);
+    border-radius: var(--pg-product-drawer-radius, 1.25rem) var(--pg-product-drawer-radius, 1.25rem) 0 0;
+}
+/* Opening, to be seen at once, not a moment later: target-functions puts the
+   focus in right away, and what is still hidden takes none. */
+[data-pg-product-drawer][data-pg-sidebar][data-pg-target-active="true"] {
+    box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.25);
+    transition-property: translate, scale, opacity;
+}
+
+@media (width >= 48rem) {
+    [data-pg-product-drawer][data-pg-sidebar] {
+        --pg-sidebar-from: left;
+        --pg-sidebar-width: var(--pg-product-drawer-width, 25rem);
+        --pg-sidebar-shift: calc(100% + var(--_inset));
+        max-width: calc(100% - 2 * var(--_inset));
+        height: calc(100dvh - 2 * var(--_inset));
+        max-height: none;
+        margin: var(--_inset);
+        border-radius: var(--pg-product-drawer-radius, 1.25rem);
+    }
+    [data-pg-product-drawer="right"][data-pg-sidebar] {
+        --pg-sidebar-from: right;
+    }
+}
+
+/* Its top floor: a title and a close. Weighs nothing: a class wins. */
+:where([data-pg-product-drawer] > [data-pg-sidebar-up]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem var(--_pad);
+}
+:where([data-pg-product-drawer] > [data-pg-sidebar-up]) :where(h1, h2, h3, p) {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    font-weight: 600;
+}
+[data-pg-product-drawer-close] {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0;
+    padding: 0;
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: inherit;
+    background: var(--_soft);
+    border: 0;
+    border-radius: 50%;
+}
+
+/* ---------- The shelves ---------- */
+
+[data-pg-product-drawer] [data-pg-product-drawer-shelf] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0 0.375rem;
+    margin: 0;
+    padding: 1.25rem var(--_pad);
+}
+[data-pg-product-drawer] [data-pg-product-drawer-shelf] + [data-pg-product-drawer-shelf] {
+    border-top: 1px solid var(--_line);
+}
+[data-pg-product-drawer] [data-pg-product-drawer-shelf]:first-child {
+    padding-top: 0.25rem;
+}
+[data-pg-product-drawer] [data-pg-product-drawer-shelf]:last-child {
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+[data-pg-product-drawer-note] {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--_quiet);
+}
+[data-pg-product-drawer-title] {
+    grid-column: 1;
+    margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+/* The arrows: a mouse's. A finger swipes. */
+[data-pg-product-drawer-previous],
+[data-pg-product-drawer-next] {
+    display: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    background: var(--_soft);
+    border: 0;
+    border-radius: 50%;
+}
+@media (hover: hover) {
+    [data-pg-product-drawer-previous],
+    [data-pg-product-drawer-next] {
+        display: grid;
+    }
+    [data-pg-product-drawer-fits] > :is([data-pg-product-drawer-previous], [data-pg-product-drawer-next]) {
+        display: none;
+    }
+}
+:is([data-pg-product-drawer-previous], [data-pg-product-drawer-next])[aria-disabled="true"] {
+    opacity: 0.35;
+}
+:is(
+        [data-pg-product-drawer-previous],
+        [data-pg-product-drawer-next],
+        [data-pg-product-drawer-add],
+        [data-pg-product-drawer-tab]
+    )
+    > svg {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* The row: from edge to edge of the drawer, its cards on the pad's line. */
+[data-pg-product-drawer] [data-pg-product-drawer-row] {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: var(--pg-product-drawer-gap, 0.75rem);
+    margin: 0.5rem calc(-1 * var(--_pad)) 0;
+    padding: 0.25rem var(--_pad);
+    overflow: auto hidden;
+    list-style: none;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--_pad);
+    scrollbar-width: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+[data-pg-product-drawer-row]::-webkit-scrollbar {
+    display: none;
+}
+[data-pg-product-drawer] [data-pg-product-drawer-row][data-pg-product-drawer-dragging] {
+    cursor: grabbing;
+    scroll-snap-type: none;
+}
+[data-pg-product-drawer-dragging] * {
+    pointer-events: none;
+}
+
+/* ---------- A card ---------- */
+
+[data-pg-product-drawer] [data-pg-product-drawer-card] {
+    position: relative;
+    box-sizing: border-box;
+    flex: 0 0 var(--pg-product-drawer-card, 42%);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    scroll-snap-align: start;
+}
+[data-pg-product-drawer] [data-pg-product-drawer-link] {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+[data-pg-product-drawer] [data-pg-product-drawer-image] {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--pg-product-drawer-ratio, 2 / 3);
+    overflow: hidden;
+    border-radius: 0.75rem;
+}
+[data-pg-product-drawer] [data-pg-product-drawer-image]:not([data-pg-skeleton]) {
+    background: var(--_soft);
+}
+[data-pg-product-drawer] [data-pg-product-drawer-image] > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+}
+[data-pg-product-drawer-badge] {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    font-weight: 700;
+    color: #fff;
+    background: var(--pg-product-drawer-accent, #c6030f);
+    border-radius: 999px;
+}
+[data-pg-product-drawer-name] {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+[data-pg-product-drawer-name]:not([data-pg-skeleton]) {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+[data-pg-product-drawer-prices] {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+[data-pg-product-drawer-was] {
+    margin-inline-end: 0.25rem;
+    font-size: 0.8125rem;
+    color: var(--_quiet);
+}
+[data-pg-product-drawer-price] {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Add to cart: on the picture's lower corner. The margin is the picture's
+   height — a percentage of the card's width, by the pictures' ratio. */
+[data-pg-product-drawer] [data-pg-product-drawer-add] {
+    position: absolute;
+    top: 0;
+    right: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: calc(100% / (var(--pg-product-drawer-ratio, 2 / 3)) - 3rem) 0 0;
+    padding: 0;
+    color: CanvasText;
+    background: Canvas;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 0.2);
+    transition: background-color 0.2s, color 0.2s;
+}
+[data-pg-product-drawer-add][data-pg-product-drawer-state] > * {
+    display: none;
+}
+[data-pg-product-drawer-add][data-pg-product-drawer-state]::after {
+    content: "";
+    box-sizing: border-box;
+}
+[data-pg-product-drawer-add][data-pg-product-drawer-state="busy"]::after {
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 2px solid var(--_line);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: pg-product-drawer-turn 0.7s linear infinite;
+}
+[data-pg-product-drawer] [data-pg-product-drawer-add][data-pg-product-drawer-state="added"] {
+    color: #fff;
+    background: #15803d;
+}
+[data-pg-product-drawer-add][data-pg-product-drawer-state="added"]::after {
+    width: 0.5rem;
+    height: 0.875rem;
+    margin-top: -0.1875rem;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+}
+[data-pg-product-drawer] [data-pg-product-drawer-add][data-pg-product-drawer-state="notadded"] {
+    color: #fff;
+    background: var(--pg-product-drawer-accent, #c6030f);
+}
+[data-pg-product-drawer-add][data-pg-product-drawer-state="notadded"]::after {
+    width: 1rem;
+    height: 1rem;
+    background:
+        linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+        linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+    rotate: 45deg;
+}
+@keyframes pg-product-drawer-turn {
+    to {
+        rotate: 1turn;
+    }
+}
+
+[data-pg-product-drawer] [data-pg-product-drawer-all] {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 0.5rem;
+    padding-block: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-weight: 600;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+
+/* ---------- Loading, failed, empty ---------- */
+
+[data-pg-product-drawer-shelf="waiting"] {
+    --pg-skeleton-radius: 0.75rem;
+}
+/* As tall as the arrows that come beside it. */
+@media (hover: hover) {
+    [data-pg-product-drawer-shelf="waiting"] > [data-pg-product-drawer-title] {
+        margin-block: calc((2rem - 1lh) / 2);
+    }
+}
+/* Without skeleton's stylesheet: plain grey, in the same places. */
+:where([data-pg-product-drawer-shelf="waiting"] [data-pg-skeleton]) {
+    display: block;
+    min-height: 1lh;
+    background-color: rgb(127 127 127 / 0.15);
+}
+[data-pg-product-drawer-shelf="waiting"] > [data-pg-product-drawer-note] {
+    width: 30%;
+    --pg-skeleton-last: 100%;
+}
+[data-pg-product-drawer-shelf="waiting"] > [data-pg-product-drawer-title] {
+    width: 60%;
+    --pg-skeleton-last: 100%;
+}
+[data-pg-product-drawer-shelf="waiting"] [data-pg-product-drawer-name] {
+    --pg-skeleton-lines: 2;
+}
+[data-pg-product-drawer-message] {
+    margin: 0;
+    padding: 2rem var(--_pad) 1rem;
+    text-align: center;
+}
+[data-pg-product-drawer-retry] {
+    display: block;
+    margin: 0 auto;
+    padding: 0.625rem 1.25rem;
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    background: var(--_soft);
+    border: 0;
+    border-radius: 999px;
+}
+
+/* Heard, not seen: what add to cart did. */
+[data-pg-product-drawer-said] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ---------- The tab ---------- */
+
+[data-pg-product-drawer-tab] {
+    position: fixed;
+    /* Under the backdrop, over the page. */
+    z-index: calc(var(--pg-sidebar-layer, 300) - 10);
+    top: var(--pg-product-drawer-tab-top, 50%);
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    min-width: 2.75rem;
+    min-height: 3.25rem;
+    margin: 0;
+    padding: 0.5rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--pg-product-drawer-tab-ink, Canvas);
+    background: var(--pg-product-drawer-tab-ground, CanvasText);
+    border: 0;
+    border-radius: 0 0.75rem 0.75rem 0;
+    translate: 0 -50%;
+}
+[data-pg-product-drawer-tab="right"] {
+    right: 0;
+    left: auto;
+    border-radius: 0.75rem 0 0 0.75rem;
+}
+/* It leans out and back, twice; padded on the edge's side, so no gap shows. */
+[data-pg-product-drawer-tab][data-pg-product-drawer-nudging] {
+    --_out: 0.5rem;
+    animation: pg-product-drawer-nudge 1.4s ease-in-out;
+}
+[data-pg-product-drawer-tab="right"][data-pg-product-drawer-nudging] {
+    --_out: -0.5rem;
+}
+[data-pg-product-drawer-nudging]::before {
+    content: "";
+    position: absolute;
+    inset: 0 100% 0 auto;
+    width: 0.75rem;
+    background: inherit;
+}
+[data-pg-product-drawer-tab="right"][data-pg-product-drawer-nudging]::before {
+    inset: 0 auto 0 100%;
+}
+@keyframes pg-product-drawer-nudge {
+    0%,
+    50%,
+    100% {
+        translate: 0 -50%;
+    }
+    25%,
+    75% {
+        translate: var(--_out) -50%;
+    }
+}
+
+/* ---------- Pressing ---------- */
+
+:is(
+        [data-pg-product-drawer-tab],
+        [data-pg-product-drawer-close],
+        [data-pg-product-drawer-previous],
+        [data-pg-product-drawer-next],
+        [data-pg-product-drawer-add],
+        [data-pg-product-drawer-retry]
+    ) {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+:is([data-pg-product-drawer-previous], [data-pg-product-drawer-next])[aria-disabled="true"],
+[data-pg-product-drawer-add][aria-busy="true"] {
+    cursor: default;
+}
+@media (hover: hover) {
+    :is(
+            [data-pg-product-drawer-close],
+            [data-pg-product-drawer-previous]:not([aria-disabled="true"]),
+            [data-pg-product-drawer-next]:not([aria-disabled="true"]),
+            [data-pg-product-drawer-retry]
+        ):hover {
+        background: var(--_line);
+    }
+    [data-pg-product-drawer-link]:hover [data-pg-product-drawer-name],
+    [data-pg-product-drawer-all]:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+    }
+    [data-pg-product-drawer] [data-pg-product-drawer-add]:not([data-pg-product-drawer-state]):hover {
+        color: Canvas;
+        background: CanvasText;
+    }
+    [data-pg-product-drawer-tab]:hover {
+        padding-inline: 0.75rem;
+    }
+}
+:is(
+        [data-pg-product-drawer-tab],
+        [data-pg-product-drawer-close],
+        [data-pg-product-drawer-previous],
+        [data-pg-product-drawer-next],
+        [data-pg-product-drawer-add],
+        [data-pg-product-drawer-retry],
+        [data-pg-product-drawer-link],
+        [data-pg-product-drawer-all]
+    ):focus:not(:focus-visible) {
+    outline: none;
+}
+[data-pg-product-drawer]:focus {
+    outline: none;
+}
+[data-pg-product-drawer-link]:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-pg-product-drawer-add],
+    [data-pg-product-drawer-nudging] {
+        transition: none;
+        animation: none;
+    }
+    [data-pg-product-drawer-add][data-pg-product-drawer-state="busy"]::after {
+        animation-duration: 3s;
+    }
+}
