@@ -1,0 +1,628 @@
+<!doctype html>
+<!-- product-drawer, in practice: the same page as examples/static, the way we would
+     build it on a site — with our other packages doing their part:
+
+     target-functions   opens and closes the drawer, by its name
+     sidebar            where the drawer comes from, and its floors
+     skeleton           a shine over each picture's box until its file is there; the
+                        drawer's cards until the products come
+     image              each picture's box is grey until its file is there, and stays
+                        so if it fails. The drawer sees to its own
+     loading-progress   the line along the top: until the pictures are there, and
+                        again, over the drawer, while it asks for its products
+     scrollbar, Lenis   Plus Scroll: the page's scroll and its bar, and a bar in the
+                        drawer — what we recommend; it all works the same without them
+
+     The shop's words are in its HTML, never grey: that is what a search engine reads.
+     The drawer's products are asked for when it first opens.
+
+     On the skeleton every site of ours has: .pg-body > .pg-bodyUp + .pg-bodyDown.
+
+     The products are the pictures' own shop's, ablukaonline.com.tr; the cart is made
+     up for the example. -->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <title>product-drawer — in practice</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/target-functions@3.3.2/index.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/sidebar@1.1.0/index.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/skeleton@2.0.3/index.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/product-drawer@1.0.0/index.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/image@2.1.2/index.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/loading-progress@1.3.2/index.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/scrollbar@1.1.4/index.css" />
+        <link rel="stylesheet" href="../example.css" />
+        <!-- Demo only, with demo.js below. -->
+        <link rel="stylesheet" href="../demo.css" />
+        <script>
+            // Light or dark before the first paint: the switch's choice — one for
+            // every example — or the system's.
+            (() => {
+                let choice = "system";
+                try {
+                    choice = localStorage.getItem("pg-example-scheme") || "system";
+                } catch {}
+                const dark = choice === "dark" || (choice === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+                document.documentElement.dataset.scheme = dark ? "dark" : "light";
+            })();
+        </script>
+    </head>
+    <body>
+        <!-- Demo only: the box at the top left — how long the made-up server
+             takes. On a site, leave out demo.js and demo.css. -->
+        <script src="demo.js"></script>
+
+        <!-- Written "loading": it runs from the first paint, and fills once the
+             page has loaded and nothing on it is aria-busy any more. -->
+        <div data-pg-loading-progress data-pg-loading-progress-state="loading"></div>
+
+        <!-- Our own bar along the edge. -->
+        <div data-pg-scrollbar>
+            <div data-pg-scrollbar-grip><div data-pg-scrollbar-thumb></div></div>
+        </div>
+        <!-- The example's switch: without it, the browser's own shows. -->
+        <script>
+            if (/"bar":"off"/.test(sessionStorage.getItem("pg-example-product-drawer-in-practice"))) document.currentScript.previousElementSibling.remove();
+        </script>
+
+        <!-- .pg-body, the skeleton: the page in .pg-bodyUp, the footer in
+             .pg-bodyDown. What is fixed over the page stands outside it. -->
+        <div class="pg-body">
+            <div class="pg-bodyUp">
+                <main class="page">
+                    <header class="intro">
+                        <h1>product-drawer</h1>
+                        <p>
+                            A tab at the edge of the screen opens a drawer of the shop's products: shelves to swipe, add to
+                            cart on each card. Press the tab with the bag — or the button below.
+                        </p>
+                        <div class="scheme" role="group" aria-label="Colour scheme">
+                            <button type="button" data-scheme-choice="system">System</button>
+                            <button type="button" data-scheme-choice="light">Light</button>
+                            <button type="button" data-scheme-choice="dark">Dark</button>
+                        </div>
+                        <script>
+                            // The colour-scheme switch: one choice for every example, kept in this
+                            // browser — an example open in another tab follows it.
+                            (() => {
+                                const key = "pg-example-scheme";
+                                const root = document.documentElement;
+                                const system = matchMedia("(prefers-color-scheme: dark)");
+                                const buttons = document.querySelectorAll("[data-scheme-choice]");
+                                let choice = "system";
+                                try {
+                                    choice = localStorage.getItem(key) || "system";
+                                } catch {}
+                                const apply = () => {
+                                    const dark = choice === "dark" || (choice === "system" && system.matches);
+                                    root.dataset.scheme = dark ? "dark" : "light";
+                                    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.schemeChoice === choice)));
+                                };
+                                buttons.forEach((b) =>
+                                    b.addEventListener("click", () => {
+                                        choice = b.dataset.schemeChoice;
+                                        try {
+                                            localStorage.setItem(key, choice);
+                                        } catch {}
+                                        apply();
+                                    }),
+                                );
+                                system.addEventListener("change", apply);
+                                addEventListener("storage", (e) => {
+                                    if (e.key !== key) return;
+                                    choice = e.newValue || "system";
+                                    apply();
+                                });
+                                apply();
+                            })();
+                        </script>
+                    </header>
+
+                    <p class="notice" id="off-notice" hidden>
+                        This is the checkout: <code>data-pg-product-drawer-off</code> is on the page, so the drawer does not
+                        open by itself and the tab does not sway. A press still opens it. <a href="?">Back to the shop</a>
+                    </p>
+
+                    <section aria-labelledby="drawer-title">
+                        <h2 id="drawer-title">The drawer</h2>
+                        <p>
+                            On a phone it comes from the bottom; from 48rem on it floats at its side. The page behind stays
+                            where it is; the ×, Escape and a press outside close it. The products are asked for when it first
+                            opens — grey cards until they come, and a shine on each picture until its file is there.
+                        </p>
+                        <div class="row" role="group" aria-label="Side">
+                            <span>Side</span>
+                            <button type="button" data-set-side="">Left</button>
+                            <button type="button" data-set-side="right">Right</button>
+                        </div>
+                        <div class="row" role="group" aria-label="Language">
+                            <span>Language</span>
+                            <button type="button" data-set-lang="en">English</button>
+                            <button type="button" data-set-lang="tr">Türkçe</button>
+                        </div>
+                        <div class="row" role="group" aria-label="Products">
+                            <span>Products</span>
+                            <button type="button" data-set-products="address">From an address</button>
+                            <button type="button" data-set-products="written">Written in the page</button>
+                            <button type="button" data-set-products="failing">The address fails</button>
+                            <button type="button" data-set-products="empty">It has none</button>
+                        </div>
+                        <div class="row" role="group" aria-label="Their pictures">
+                            <span>Their pictures</span>
+                            <button type="button" data-set-pictures="there">There</button>
+                            <button type="button" data-set-pictures="missing">Can't be had</button>
+                        </div>
+                        <div class="row" role="group" aria-label="Add to cart">
+                            <span>Add to cart</span>
+                            <button type="button" data-set-cart="works">Works</button>
+                            <button type="button" data-set-cart="fails">Fails</button>
+                            <button type="button" data-set-cart="size">Asks for a size first</button>
+                        </div>
+                        <div class="row" role="group" aria-label="Smooth scroll">
+                            <span>Smooth scroll</span>
+                            <button type="button" data-set-lenis="">With Lenis</button>
+                            <button type="button" data-set-lenis="off">Without Lenis</button>
+                        </div>
+                        <div class="row" role="group" aria-label="Scrollbar">
+                            <span>Scrollbar</span>
+                            <button type="button" data-set-bar="">Our scrollbar</button>
+                            <button type="button" data-set-bar="off">The browser's</button>
+                        </div>
+                        <div class="row">
+                            <button type="button" class="act" id="open-now">Open it now</button>
+                            <span id="cart">Cart: 0</span>
+                        </div>
+                    </section>
+
+                    <section aria-labelledby="itself-title">
+                        <h2 id="itself-title">By itself</h2>
+                        <p>
+                            Off unless you ask for it. On, it opens once in a visit, when enough time has passed <em>and</em>
+                            enough of the page has been read; closed, it does not come back by itself for 7 days. Never on a
+                            phone, over another window, while you type, or in the checkout. A visitor who opened it already is
+                            left alone.
+                        </p>
+                        <div class="row" role="group" aria-label="Opens">
+                            <span>Opens</span>
+                            <button type="button" data-set-auto="">Only when pressed</button>
+                            <button type="button" data-set-auto="quick">The example's: 5 s and 25% read</button>
+                            <button type="button" data-set-auto="site">A site's: 20 s and 50% read</button>
+                        </div>
+                        <div class="row" role="group" aria-label="The tab sways">
+                            <span>The tab sways</span>
+                            <button type="button" data-set-nudge="">After 8 s</button>
+                            <button type="button" data-set-nudge="3">After 3 s</button>
+                            <button type="button" data-set-nudge="none">Never</button>
+                        </div>
+                        <div class="row">
+                            <button type="button" id="again">Start the visit again</button>
+                            <a href="?off">The checkout — it stays quiet</a>
+                        </div>
+                        <p class="status" id="status">Not opened in this visit.</p>
+                    </section>
+
+                    <section aria-labelledby="shop-title">
+                        <h2 id="shop-title">The shop</h2>
+                        <ul class="clothes">
+                            <li>
+                                <a href="?product=pea-coat">
+                                    <span class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/pea-coat-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/pea-coat.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/pea-coat.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/pea-coat-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/pea-coat.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span>Oversized Double-Breasted Pea Coat, Black<br /><small>2.299,90 TL</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?product=baggy-trousers">
+                                    <span class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/baggy-trousers-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/baggy-trousers.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/baggy-trousers.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/baggy-trousers-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/baggy-trousers.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span>Baggy Fit Trousers, Black<br /><small>1.299,90 TL</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?product=wool-coat">
+                                    <span class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/wool-coat-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/wool-coat.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/wool-coat.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/wool-coat-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/wool-coat.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span>Oversized Italian Wool Coat, Black<br /><small>2.199,90 TL</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?product=henley-jumper">
+                                    <span class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span>Soft Henley Jumper, Ecru<br /><small>1.699,90 TL</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?product=polo-jumper">
+                                    <span class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span>Oversized Embroidered Polo Jumper, Black<br /><small>1.499,90 TL</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?product=relaxed-trousers-brown">
+                                    <span class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span>Elastic-Waist Baggy Trousers, Brown<br /><small>699,00 TL</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?product=padded-jacket-navy">
+                                    <span class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span>Relaxed Padded Jacket, Navy<br /><small>1.849,90 TL</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?product=relaxed-trousers-beige">
+                                    <span class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span>Elastic-Waist Baggy Trousers, Beige<br /><small>699,00 TL</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?product=padded-jacket-brown">
+                                    <span class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span>Relaxed Padded Jacket, Brown<br /><small>1.849,90 TL</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?product=chain-bracelet">
+                                    <span class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/chain-bracelet-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/chain-bracelet.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/chain-bracelet.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/chain-bracelet-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/chain-bracelet.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span>Fine Chain Bracelet, Silver<br /><small>99,90 TL</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?product=square-belt">
+                                    <span class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/square-belt-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/square-belt.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/square-belt.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/square-belt-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/square-belt.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span>Slim Square-Buckle Belt, Black<br /><small>249,90 TL</small></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="?product=link-bracelet">
+                                    <span class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/link-bracelet-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/link-bracelet.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/link-bracelet.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/link-bracelet-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/link-bracelet.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span>Steel Cord Bracelet, Silver<br /><small>399,90 TL</small></span>
+                                </a>
+                            </li>
+                        </ul>
+                        <!-- Demo only: these pictures wait as long as the made-up server does. On a
+                             site, leave this script out — they come as they come. -->
+                        <script>
+                            (() => {
+                                const list = document.currentScript.previousElementSibling;
+                                const files = [...list.querySelectorAll("source, img")].flatMap((el) =>
+                                    ["srcset", "src"].filter((name) => el.hasAttribute(name)).map((name) => {
+                                        const file = el.getAttribute(name);
+                                        el.removeAttribute(name);
+                                        return [el, name, file];
+                                    }),
+                                );
+                                list.setAttribute("aria-busy", "true");
+                                setTimeout(() => {
+                                    files.forEach(([el, name, file]) => el.setAttribute(name, file));
+                                    list.removeAttribute("aria-busy");
+                                }, window.pgDemo.ms);
+                            })();
+                        </script>
+                    </section>
+                </main>
+            </div>
+            <div class="pg-bodyDown">
+                <footer class="foot">@plusguard/product-drawer</footer>
+            </div>
+        </div>
+
+        <!-- The tab. target-functions opens the drawer by its name, "picks". -->
+        <button type="button" data-pg-product-drawer-tab data-pg-target-functions="open-picks" aria-controls="picks" aria-haspopup="dialog" aria-label="Suggestions">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z" /><path d="M9 10V7a3 3 0 0 1 6 0v3" /></svg>
+        </button>
+
+        <!-- The drawer: sidebar's floors, the shelves in the middle one. -->
+        <aside
+            id="picks"
+            data-pg-product-drawer
+            data-pg-product-drawer-src="../../drawer.json"
+            data-pg-target="picks"
+            data-pg-target-active="false"
+            data-pg-target-scroll-lock="true"
+            data-pg-sidebar
+            data-lenis-prevent
+            role="dialog"
+            aria-labelledby="picks-title"
+        >
+            <div data-pg-sidebar-up>
+                <h2 id="picks-title">Suggestions</h2>
+                <button type="button" data-pg-product-drawer-close data-pg-target-functions="close-picks" aria-label="Close">×</button>
+            </div>
+            <div data-pg-sidebar-main data-pg-product-drawer-shelves id="picks-main"></div>
+            <div data-pg-scrollbar="#picks-main"><div data-pg-scrollbar-grip><div data-pg-scrollbar-thumb></div></div></div>
+        </aside>
+        <div data-pg-target="picks" data-pg-target-active="false" data-pg-target-functions="close-picks" data-pg-sidebar-backdrop data-pg-product-drawer-backdrop></div>
+
+        <!-- A shelf written in the page: the "Written in the page" choice puts it
+             in the drawer. On a site it stands there from the start, no -src. -->
+        <template id="written">
+                    <section data-pg-product-drawer-shelf>
+                        <p data-pg-product-drawer-note>13 products</p>
+                        <h3 data-pg-product-drawer-title>On sale</h3>
+                        <button type="button" data-pg-product-drawer-previous aria-label="Previous products: On sale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></button>
+                        <button type="button" data-pg-product-drawer-next aria-label="More products: On sale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></button>
+                        <ul data-pg-product-drawer-row>
+                            <li data-pg-product-drawer-card>
+                                <a data-pg-product-drawer-link href="?product=relaxed-trousers-brown">
+                                    <span data-pg-product-drawer-image class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown.avif 400w" sizes="(min-width: 48rem) 10rem, 38vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown.jpg 400w" sizes="(min-width: 48rem) 10rem, 38vw" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span data-pg-product-drawer-badge>-46%</span>
+                                    <span data-pg-product-drawer-name>Elastic-Waist Baggy Trousers, Brown</span>
+                                    <span data-pg-product-drawer-prices><s data-pg-product-drawer-was>1.299,90 TL</s> <span data-pg-product-drawer-price>699,00 TL</span></span>
+                                </a>
+                                <button type="button" data-pg-product-drawer-add value="relaxed-trousers-brown" aria-label="Add Elastic-Waist Baggy Trousers, Brown to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z" /><path d="M9 10V7a3 3 0 0 1 6 0v3" /></svg></button>
+                            </li>
+                            <li data-pg-product-drawer-card>
+                                <a data-pg-product-drawer-link href="?product=padded-jacket-navy">
+                                    <span data-pg-product-drawer-image class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.avif 400w" sizes="(min-width: 48rem) 10rem, 38vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.jpg 400w" sizes="(min-width: 48rem) 10rem, 38vw" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span data-pg-product-drawer-badge>-38%</span>
+                                    <span data-pg-product-drawer-name>Relaxed Padded Jacket, Navy</span>
+                                    <span data-pg-product-drawer-prices><s data-pg-product-drawer-was>2.999,90 TL</s> <span data-pg-product-drawer-price>1.849,90 TL</span></span>
+                                </a>
+                                <button type="button" data-pg-product-drawer-add value="padded-jacket-navy" aria-label="Add Relaxed Padded Jacket, Navy to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z" /><path d="M9 10V7a3 3 0 0 1 6 0v3" /></svg></button>
+                            </li>
+                            <li data-pg-product-drawer-card>
+                                <a data-pg-product-drawer-link href="?product=relaxed-trousers-beige">
+                                    <span data-pg-product-drawer-image class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige.avif 400w" sizes="(min-width: 48rem) 10rem, 38vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige.jpg 400w" sizes="(min-width: 48rem) 10rem, 38vw" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span data-pg-product-drawer-badge>-46%</span>
+                                    <span data-pg-product-drawer-name>Elastic-Waist Baggy Trousers, Beige</span>
+                                    <span data-pg-product-drawer-prices><s data-pg-product-drawer-was>1.299,90 TL</s> <span data-pg-product-drawer-price>699,00 TL</span></span>
+                                </a>
+                                <button type="button" data-pg-product-drawer-add value="relaxed-trousers-beige" aria-label="Add Elastic-Waist Baggy Trousers, Beige to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z" /><path d="M9 10V7a3 3 0 0 1 6 0v3" /></svg></button>
+                            </li>
+                            <li data-pg-product-drawer-card>
+                                <a data-pg-product-drawer-link href="?product=padded-jacket-brown">
+                                    <span data-pg-product-drawer-image class="pg-imageGroup" data-pg-image-frame data-pg-skeleton>
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.avif 400w" sizes="(min-width: 48rem) 10rem, 38vw" />
+                                            <img data-pg-image src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.jpg 400w" sizes="(min-width: 48rem) 10rem, 38vw" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
+                                    <span data-pg-product-drawer-badge>-38%</span>
+                                    <span data-pg-product-drawer-name>Relaxed Padded Jacket, Brown</span>
+                                    <span data-pg-product-drawer-prices><s data-pg-product-drawer-was>2.999,90 TL</s> <span data-pg-product-drawer-price>1.849,90 TL</span></span>
+                                </a>
+                                <button type="button" data-pg-product-drawer-add value="padded-jacket-brown" aria-label="Add Relaxed Padded Jacket, Brown to cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z" /><path d="M9 10V7a3 3 0 0 1 6 0v3" /></svg></button>
+                            </li>
+                        </ul>
+                        <a data-pg-product-drawer-all href="?shelf=on-sale" aria-label="See all: On sale">See all</a>
+                    </section>
+        </template>
+
+        <script type="module">
+            import { initImage } from "https://cdn.jsdelivr.net/npm/@plusguard/image@2.1.2/dist/index.js";
+            import { initLoadingProgress, startLoading } from "https://cdn.jsdelivr.net/npm/@plusguard/loading-progress@1.3.2/dist/index.js";
+            import { initScrollbar } from "https://cdn.jsdelivr.net/npm/@plusguard/scrollbar@1.1.4/dist/index.js";
+            import { initSidebar } from "https://cdn.jsdelivr.net/npm/@plusguard/sidebar@1.1.0/dist/index.js";
+            import { initTargetFunctions } from "https://cdn.jsdelivr.net/npm/@plusguard/target-functions@3.3.2/dist/index.js";
+            import { initProductDrawer, openProductDrawer, refreshProductDrawer, resetProductDrawer } from "https://cdn.jsdelivr.net/npm/@plusguard/product-drawer@1.0.0/dist/index.js";
+
+            const find = (id) => document.getElementById(id);
+            const drawer = find("picks");
+            const tab = document.querySelector("[data-pg-product-drawer-tab]");
+            const shelves = drawer.querySelector("[data-pg-product-drawer-shelves]");
+            const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+            /* ---------- The example's own: a made-up server, lost pictures, a made-up cart ---------- */
+
+            const real = window.fetch;
+            window.fetch = async (address, ...rest) => {
+                await wait(window.pgDemo.ms);
+                const answer = await real(address, ...rest);
+                if (chosen.pictures !== "missing") return answer;
+                // Another name on every picture's file.
+                return new Response((await answer.text()).replaceAll("/images/", "/images/missing-"), answer);
+            };
+
+            let inCart = 0;
+            const status = find("status");
+
+            /* ---------- The packages, side by side — none knows the others ---------- */
+
+            initLoadingProgress();
+            initImage();
+            initSidebar();
+            initTargetFunctions();
+            initProductDrawer({
+                // The site's own cart: a promise keeps the button busy.
+                async onAdd(product) {
+                    await wait(700);
+                    if (chosen.cart === "fails") throw new Error("Out of stock");
+                    if (chosen.cart === "size") {
+                        // A site opens its size picker here; false: not added.
+                        alert(`Choose a size for ${product.name}`);
+                        return false;
+                    }
+                    inCart += 1;
+                    find("cart").textContent = `Cart: ${inCart}`;
+                },
+            });
+            // The drawer asks for its products — first opened, tried again: the line
+            // runs, over it, until they are there. Closed before that, the line ends.
+            let done = null;
+            new MutationObserver(() => {
+                const waits = drawer.dataset.pgTargetActive === "true" && drawer.getAttribute("data-pg-product-drawer-state") === "loading";
+                if (waits) done ??= startLoading({ delay: 200 });
+                else {
+                    done?.();
+                    done = null;
+                }
+            }).observe(drawer, { attributeFilter: ["data-pg-target-active", "data-pg-product-drawer-state"] });
+            find("open-now").addEventListener("click", () => openProductDrawer());
+            find("again").addEventListener("click", () => {
+                resetProductDrawer();
+                location.reload();
+            });
+            document.addEventListener("pg-product-drawer:open", (e) => {
+                status.textContent = e.detail.by === "itself" ? "Opened by itself." : "Opened by you: it will not open by itself in this visit.";
+            });
+            document.addEventListener("pg-product-drawer:close", (e) => {
+                status.textContent = e.detail.by === "itself" ? "Closed: it does not open by itself for 7 days." : "Closed.";
+            });
+
+            /* ---------- The switches ---------- */
+
+            const chosen = { side: "", lang: "en", products: "address", pictures: "there", cart: "works", lenis: "", bar: "", auto: "", nudge: "" };
+            try {
+                // Kept in this tab: "Start the visit again" keeps the choices.
+                Object.assign(chosen, JSON.parse(sessionStorage.getItem("pg-example-product-drawer-in-practice") || "{}"));
+            } catch {}
+            const give = (el, name, value) => (value ? el.setAttribute(name, value) : el.removeAttribute(name));
+
+            const put = {
+                side() {
+                    drawer.setAttribute("data-pg-product-drawer", chosen.side);
+                    tab.setAttribute("data-pg-product-drawer-tab", chosen.side);
+                },
+                lang() {
+                    const tr = chosen.lang === "tr";
+                    drawer.lang = chosen.lang;
+                    find("picks-title").textContent = tr ? "Öneriler" : "Suggestions";
+                    tab.setAttribute("aria-label", tr ? "Öneriler" : "Suggestions");
+                    drawer.querySelector("[data-pg-product-drawer-close]").setAttribute("aria-label", tr ? "Kapat" : "Close");
+                    put.products();
+                },
+                products() {
+                    const file = chosen.lang === "tr" ? "../../drawer.tr.json" : "../../drawer.json";
+                    const address = {
+                        address: file,
+                        failing: "../../nothing.json",
+                        empty: 'data:application/json,{"shelves":[]}',
+                        written: "",
+                    }[chosen.products];
+                    give(drawer, "data-pg-product-drawer-src", address);
+                    shelves.replaceChildren();
+                    refreshProductDrawer();
+                    if (!address) shelves.append(find("written").content.cloneNode(true));
+                },
+                pictures() {
+                    put.products();
+                },
+                cart() {},
+                async lenis() {
+                    if (!chosen.lenis && !window.lenis) {
+                        // Plus Scroll — Lenis with our own bar. autoToggle: still while the
+                        // drawer locks the page. A glide stops on a press on the bar.
+                        const { default: Lenis } = await import("https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.mjs");
+                        window.lenis = new Lenis({ autoRaf: true, autoToggle: true });
+                    } else if (chosen.lenis && window.lenis) {
+                        window.lenis.destroy();
+                        window.lenis = undefined;
+                    }
+                },
+                bar() {
+                    // Off, and pressed on again: the page opens anew, the strips in it.
+                    if (chosen.bar) document.querySelectorAll("[data-pg-scrollbar]").forEach((strip) => strip.remove());
+                    else if (!document.querySelector("[data-pg-scrollbar]")) location.reload();
+                },
+                auto() {
+                    drawer.toggleAttribute("data-pg-product-drawer-auto", !!chosen.auto);
+                    give(drawer, "data-pg-product-drawer-auto-after", chosen.auto === "quick" ? "5" : "");
+                    give(drawer, "data-pg-product-drawer-auto-scroll", chosen.auto === "quick" ? "25" : "");
+                },
+                nudge() {
+                    give(drawer, "data-pg-product-drawer-nudge", chosen.nudge);
+                },
+            };
+            for (const name of Object.keys(put)) {
+                const buttons = document.querySelectorAll(`[data-set-${name}]`);
+                const show = () => buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute(`data-set-${name}`) === chosen[name])));
+                buttons.forEach((b) =>
+                    b.addEventListener("click", () => {
+                        chosen[name] = b.getAttribute(`data-set-${name}`);
+                        try {
+                            sessionStorage.setItem("pg-example-product-drawer-in-practice", JSON.stringify(chosen));
+                        } catch {}
+                        show();
+                        put[name]();
+                    }),
+                );
+                show();
+                if (name !== "products" && name !== "pictures") put[name]();
+            }
+
+            initScrollbar();
+            document.querySelector('[data-pg-scrollbar=""]')?.addEventListener("pointerdown", () => window.lenis?.scrollTo(window.lenis.scroll, { immediate: true }));
+
+            // The checkout: quiet there.
+            if (new URLSearchParams(location.search).has("off")) {
+                document.body.setAttribute("data-pg-product-drawer-off", "");
+                find("off-notice").hidden = false;
+            }
+        </script>
+    </body>
+</html>

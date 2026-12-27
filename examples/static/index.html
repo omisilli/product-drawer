@@ -85,7 +85,7 @@
                 <p>
                     On a phone it comes from the bottom; from 48rem on it floats at its side. The page behind stays
                     where it is; the ×, Escape and a press outside close it. The products are asked for when it first
-                    opens — grey cards until they come.
+                    opens — grey cards until they come, and a shine on each picture until its file is there.
                 </p>
                 <div class="row" role="group" aria-label="Side">
                     <span>Side</span>
@@ -104,6 +104,11 @@
                     <button type="button" data-set-products="written">Written in the page</button>
                     <button type="button" data-set-products="failing">The address fails</button>
                     <button type="button" data-set-products="empty">It has none</button>
+                </div>
+                <div class="row" role="group" aria-label="Their pictures">
+                    <span>Their pictures</span>
+                    <button type="button" data-set-pictures="there">There</button>
+                    <button type="button" data-set-pictures="missing">Can't be had</button>
                 </div>
                 <div class="row" role="group" aria-label="Add to cart">
                     <span>Add to cart</span>
@@ -154,73 +159,133 @@
                 <ul class="clothes">
                     <li>
                         <a href="?product=pea-coat">
-                            <span class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/pea-coat.jpg" width="400" height="600" alt="" loading="lazy" /></span>
+                            <span class="pg-imageGroup">
+                                <picture>
+                                    <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/pea-coat-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/pea-coat.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                    <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/pea-coat.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/pea-coat-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/pea-coat.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                </picture>
+                            </span>
                             <span>Oversized Double-Breasted Pea Coat, Black<br /><small>2.299,90 TL</small></span>
                         </a>
                     </li>
                     <li>
                         <a href="?product=baggy-trousers">
-                            <span class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/baggy-trousers.jpg" width="400" height="600" alt="" loading="lazy" /></span>
+                            <span class="pg-imageGroup">
+                                <picture>
+                                    <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/baggy-trousers-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/baggy-trousers.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                    <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/baggy-trousers.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/baggy-trousers-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/baggy-trousers.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                </picture>
+                            </span>
                             <span>Baggy Fit Trousers, Black<br /><small>1.299,90 TL</small></span>
                         </a>
                     </li>
                     <li>
                         <a href="?product=wool-coat">
-                            <span class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/wool-coat.jpg" width="400" height="600" alt="" loading="lazy" /></span>
+                            <span class="pg-imageGroup">
+                                <picture>
+                                    <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/wool-coat-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/wool-coat.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                    <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/wool-coat.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/wool-coat-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/wool-coat.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                </picture>
+                            </span>
                             <span>Oversized Italian Wool Coat, Black<br /><small>2.199,90 TL</small></span>
                         </a>
                     </li>
                     <li>
                         <a href="?product=henley-jumper">
-                            <span class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/henley-jumper.jpg" width="400" height="600" alt="" loading="lazy" /></span>
+                            <span class="pg-imageGroup">
+                                <picture>
+                                    <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                    <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                </picture>
+                            </span>
                             <span>Soft Henley Jumper, Ecru<br /><small>1.699,90 TL</small></span>
                         </a>
                     </li>
                     <li>
                         <a href="?product=polo-jumper">
-                            <span class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/polo-jumper.jpg" width="400" height="600" alt="" loading="lazy" /></span>
+                            <span class="pg-imageGroup">
+                                <picture>
+                                    <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                    <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                </picture>
+                            </span>
                             <span>Oversized Embroidered Polo Jumper, Black<br /><small>1.499,90 TL</small></span>
                         </a>
                     </li>
                     <li>
                         <a href="?product=relaxed-trousers-brown">
-                            <span class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/relaxed-trousers-brown.jpg" width="400" height="600" alt="" loading="lazy" /></span>
+                            <span class="pg-imageGroup">
+                                <picture>
+                                    <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                    <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                </picture>
+                            </span>
                             <span>Elastic-Waist Baggy Trousers, Brown<br /><small>699,00 TL</small></span>
                         </a>
                     </li>
                     <li>
                         <a href="?product=padded-jacket-navy">
-                            <span class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-navy.jpg" width="400" height="600" alt="" loading="lazy" /></span>
+                            <span class="pg-imageGroup">
+                                <picture>
+                                    <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                    <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                </picture>
+                            </span>
                             <span>Relaxed Padded Jacket, Navy<br /><small>1.849,90 TL</small></span>
                         </a>
                     </li>
                     <li>
                         <a href="?product=relaxed-trousers-beige">
-                            <span class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/relaxed-trousers-beige.jpg" width="400" height="600" alt="" loading="lazy" /></span>
+                            <span class="pg-imageGroup">
+                                <picture>
+                                    <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                    <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                </picture>
+                            </span>
                             <span>Elastic-Waist Baggy Trousers, Beige<br /><small>699,00 TL</small></span>
                         </a>
                     </li>
                     <li>
                         <a href="?product=padded-jacket-brown">
-                            <span class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-brown.jpg" width="400" height="600" alt="" loading="lazy" /></span>
+                            <span class="pg-imageGroup">
+                                <picture>
+                                    <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                    <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                </picture>
+                            </span>
                             <span>Relaxed Padded Jacket, Brown<br /><small>1.849,90 TL</small></span>
                         </a>
                     </li>
                     <li>
                         <a href="?product=chain-bracelet">
-                            <span class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/chain-bracelet.jpg" width="400" height="600" alt="" loading="lazy" /></span>
+                            <span class="pg-imageGroup">
+                                <picture>
+                                    <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/chain-bracelet-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/chain-bracelet.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                    <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/chain-bracelet.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/chain-bracelet-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/chain-bracelet.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                </picture>
+                            </span>
                             <span>Fine Chain Bracelet, Silver<br /><small>99,90 TL</small></span>
                         </a>
                     </li>
                     <li>
                         <a href="?product=square-belt">
-                            <span class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/square-belt.jpg" width="400" height="600" alt="" loading="lazy" /></span>
+                            <span class="pg-imageGroup">
+                                <picture>
+                                    <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/square-belt-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/square-belt.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                    <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/square-belt.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/square-belt-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/square-belt.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                </picture>
+                            </span>
                             <span>Slim Square-Buckle Belt, Black<br /><small>249,90 TL</small></span>
                         </a>
                     </li>
                     <li>
                         <a href="?product=link-bracelet">
-                            <span class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/link-bracelet.jpg" width="400" height="600" alt="" loading="lazy" /></span>
+                            <span class="pg-imageGroup">
+                                <picture>
+                                    <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/link-bracelet-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/link-bracelet.avif 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" />
+                                    <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/link-bracelet.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/link-bracelet-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/link-bracelet.jpg 400w" sizes="(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw" width="400" height="600" alt="" loading="lazy" />
+                                </picture>
+                            </span>
                             <span>Steel Cord Bracelet, Silver<br /><small>399,90 TL</small></span>
                         </a>
                     </li>
@@ -265,7 +330,12 @@
                         <ul data-pg-product-drawer-row>
                             <li data-pg-product-drawer-card>
                                 <a data-pg-product-drawer-link href="?product=relaxed-trousers-brown">
-                                    <span data-pg-product-drawer-image class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/relaxed-trousers-brown.jpg" alt="" loading="lazy" /></span>
+                                    <span data-pg-product-drawer-image class="pg-imageGroup">
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown.avif 400w" sizes="(min-width: 48rem) 10rem, 38vw" />
+                                            <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown.jpg 400w" sizes="(min-width: 48rem) 10rem, 38vw" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
                                     <span data-pg-product-drawer-badge>-46%</span>
                                     <span data-pg-product-drawer-name>Elastic-Waist Baggy Trousers, Brown</span>
                                     <span data-pg-product-drawer-prices><s data-pg-product-drawer-was>1.299,90 TL</s> <span data-pg-product-drawer-price>699,00 TL</span></span>
@@ -274,7 +344,12 @@
                             </li>
                             <li data-pg-product-drawer-card>
                                 <a data-pg-product-drawer-link href="?product=padded-jacket-navy">
-                                    <span data-pg-product-drawer-image class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-navy.jpg" alt="" loading="lazy" /></span>
+                                    <span data-pg-product-drawer-image class="pg-imageGroup">
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.avif 400w" sizes="(min-width: 48rem) 10rem, 38vw" />
+                                            <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.jpg 400w" sizes="(min-width: 48rem) 10rem, 38vw" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
                                     <span data-pg-product-drawer-badge>-38%</span>
                                     <span data-pg-product-drawer-name>Relaxed Padded Jacket, Navy</span>
                                     <span data-pg-product-drawer-prices><s data-pg-product-drawer-was>2.999,90 TL</s> <span data-pg-product-drawer-price>1.849,90 TL</span></span>
@@ -283,7 +358,12 @@
                             </li>
                             <li data-pg-product-drawer-card>
                                 <a data-pg-product-drawer-link href="?product=relaxed-trousers-beige">
-                                    <span data-pg-product-drawer-image class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/relaxed-trousers-beige.jpg" alt="" loading="lazy" /></span>
+                                    <span data-pg-product-drawer-image class="pg-imageGroup">
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige.avif 400w" sizes="(min-width: 48rem) 10rem, 38vw" />
+                                            <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige.jpg 400w" sizes="(min-width: 48rem) 10rem, 38vw" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
                                     <span data-pg-product-drawer-badge>-46%</span>
                                     <span data-pg-product-drawer-name>Elastic-Waist Baggy Trousers, Beige</span>
                                     <span data-pg-product-drawer-prices><s data-pg-product-drawer-was>1.299,90 TL</s> <span data-pg-product-drawer-price>699,00 TL</span></span>
@@ -292,7 +372,12 @@
                             </li>
                             <li data-pg-product-drawer-card>
                                 <a data-pg-product-drawer-link href="?product=padded-jacket-brown">
-                                    <span data-pg-product-drawer-image class="pg-imageGroup"><img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-brown.jpg" alt="" loading="lazy" /></span>
+                                    <span data-pg-product-drawer-image class="pg-imageGroup">
+                                        <picture>
+                                            <source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.avif 400w" sizes="(min-width: 48rem) 10rem, 38vw" />
+                                            <img src="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.jpg" srcset="https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.jpg 400w" sizes="(min-width: 48rem) 10rem, 38vw" alt="" loading="lazy" />
+                                        </picture>
+                                    </span>
                                     <span data-pg-product-drawer-badge>-38%</span>
                                     <span data-pg-product-drawer-name>Relaxed Padded Jacket, Brown</span>
                                     <span data-pg-product-drawer-prices><s data-pg-product-drawer-was>2.999,90 TL</s> <span data-pg-product-drawer-price>1.849,90 TL</span></span>
@@ -315,12 +400,15 @@
             const shelves = drawer.querySelector("[data-pg-product-drawer-shelves]");
             const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-            /* ---------- The example's own: a slow address, a made-up cart ---------- */
+            /* ---------- The example's own: a slow address, lost pictures, a made-up cart ---------- */
 
             const real = window.fetch;
             window.fetch = async (address, ...rest) => {
                 if (String(address).endsWith("?slow")) await wait(3000);
-                return real(address, ...rest);
+                const answer = await real(address, ...rest);
+                if (chosen.pictures !== "missing") return answer;
+                // Another name on every picture's file.
+                return new Response((await answer.text()).replaceAll("/images/", "/images/missing-"), answer);
             };
 
             let inCart = 0;
@@ -358,7 +446,7 @@
 
             /* ---------- The switches ---------- */
 
-            const chosen = { side: "", lang: "en", products: "address", cart: "works", scroll: "browser", auto: "", nudge: "" };
+            const chosen = { side: "", lang: "en", products: "address", pictures: "there", cart: "works", scroll: "browser", auto: "", nudge: "" };
             try {
                 // Kept in this tab: "Start the visit again" keeps the choices.
                 Object.assign(chosen, JSON.parse(sessionStorage.getItem("pg-example-product-drawer") || "{}"));
@@ -389,8 +477,11 @@
                     }[chosen.products];
                     give(drawer, "data-pg-product-drawer-src", address);
                     shelves.replaceChildren();
-                    if (address) refreshProductDrawer();
-                    else shelves.append(find("written").content.cloneNode(true));
+                    refreshProductDrawer();
+                    if (!address) shelves.append(find("written").content.cloneNode(true));
+                },
+                pictures() {
+                    put.products();
                 },
                 cart() {},
                 async scroll() {
@@ -426,7 +517,7 @@
                     }),
                 );
                 show();
-                if (name !== "products") put[name]();
+                if (name !== "products" && name !== "pictures") put[name]();
             }
 
             // The checkout: quiet there.

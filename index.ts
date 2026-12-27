@@ -67,6 +67,12 @@ export type DrawerProduct = {
     name: string;
     url?: string;
     image?: string;
+    /** The same picture in its sizes, as an <img>'s: "coat-240.jpg 240w, coat.jpg 400w". */
+    srcset?: string;
+    /** And in lighter formats: the first the browser knows is taken. */
+    sources?: { type?: string; media?: string; srcset: string }[];
+    /** How wide it is shown. The cards' own width unless --pg-product-drawer-card is changed. */
+    sizes?: string;
     /** The picture's words. The name is beside it: none by default. */
     alt?: string;
     /** As the site writes it: "2.299,90 TL". */
@@ -232,23 +238,56 @@ function shelvesOf(data: unknown): DrawerShelf[] {
         .filter((shelf) => shelf.products.length);
 }
 
+/* As wide as a card is, without a setting: 42% of the drawer. */
+const SIZES = "(min-width: 48rem) 10rem, 38vw";
+
+/* The box shines until the picture is there, whole; one that can't be had
+   leaves it plain. */
+function pictureOf(product: DrawerProduct): HTMLElement {
+    const box = part("span", "image");
+    box.className = "pg-imageGroup";
+    if (!product.image) return box;
+    const img = document.createElement("img");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.alt = product.alt ?? "";
+    img.draggable = false;
+    const sizes = product.sizes ?? SIZES;
+    const sources = (product.sources ?? []).map(({ type, media, srcset }) => {
+        const source = document.createElement("source");
+        if (type) source.type = type;
+        if (media) source.media = media;
+        source.sizes = sizes;
+        source.srcset = srcset;
+        return source;
+    });
+    if (sources.length) {
+        const picture = document.createElement("picture");
+        picture.append(...sources, img);
+        box.append(picture);
+    } else box.append(img);
+
+    const now = (state: "waiting" | "failed" | "") => {
+        box.setAttribute(`${ATTR}-image`, state);
+        box.toggleAttribute("data-pg-skeleton", state === "waiting");
+    };
+    now("waiting");
+    img.addEventListener("load", () => now(""));
+    img.addEventListener("error", () => now("failed"));
+    if (product.srcset) {
+        img.sizes = sizes;
+        img.srcset = product.srcset;
+    }
+    img.src = product.image;
+    return box;
+}
+
 function cardOf(panel: HTMLElement, product: DrawerProduct, adds: boolean): HTMLElement {
     const card = part("li", "card");
     const link = part(product.url ? "a" : "div", "link");
     if (product.url) (link as HTMLAnchorElement).href = product.url;
 
-    const box = part("span", "image");
-    box.className = "pg-imageGroup";
-    if (product.image) {
-        const img = document.createElement("img");
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.alt = product.alt ?? "";
-        img.draggable = false;
-        img.src = product.image;
-        box.append(img);
-    }
-    link.append(box);
+    link.append(pictureOf(product));
     if (product.badge) {
         const badge = part("span", "badge");
         badge.textContent = product.badge;
@@ -350,7 +389,7 @@ function greyShelves(): HTMLElement[] {
                 return card;
             }),
         );
-        section.append(grey("note", "text"), grey("title", "text"), row);
+        section.append(grey("note", "text"), grey("title", "text"), row, grey("all", "text"));
         return section;
     });
 }
@@ -429,6 +468,13 @@ function press(panel: HTMLElement, action: "open" | "close"): void {
     button.remove();
 }
 
+/* aria-busy only while someone waits: nobody does for a closed drawer. */
+function busy(d: Drawer): void {
+    const place = d.panel.querySelector(`[${ATTR}-shelves]`);
+    if (d.open && setting(d.panel, "state") === "loading") place?.setAttribute("aria-busy", "true");
+    else place?.removeAttribute("aria-busy");
+}
+
 async function load(d: Drawer): Promise<void> {
     const src = setting(d.panel, "src");
     const place = d.panel.querySelector<HTMLElement>(`[${ATTR}-shelves]`);
@@ -436,7 +482,7 @@ async function load(d: Drawer): Promise<void> {
     d.asked = true;
     const mine = ++d.turn;
     d.panel.setAttribute(`${ATTR}-state`, "loading");
-    place.setAttribute("aria-busy", "true");
+    busy(d);
     place.replaceChildren(...greyShelves());
     let state = "ready";
     let shelves: DrawerShelf[] | null = null;
@@ -465,8 +511,8 @@ async function load(d: Drawer): Promise<void> {
         place.replaceChildren(words, again);
         d.said.textContent = words.textContent;
     }
-    place.removeAttribute("aria-busy");
     d.panel.setAttribute(`${ATTR}-state`, state);
+    busy(d);
     measureAll(d.panel);
 }
 
@@ -482,8 +528,10 @@ function changed(d: Drawer): void {
         d.panel.setAttribute("aria-modal", "true");
         remember({ opened: true });
         load(d);
+        busy(d);
         measureAll(d.panel);
     } else {
+        busy(d);
         d.panel.removeAttribute("aria-modal");
         d.said.textContent = "";
         if (d.opener === "itself") {
@@ -624,6 +672,10 @@ export function refreshProductDrawer(name?: string): void {
     const d = drawers.get(pick(name) as HTMLElement);
     if (!d) return;
     d.asked = false;
+    // An answer still on its way is to the older question: let go.
+    d.turn += 1;
+    d.panel.removeAttribute(`${ATTR}-state`);
+    busy(d);
     if (d.open) load(d);
 }
 

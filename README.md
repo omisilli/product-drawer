@@ -27,7 +27,7 @@ initTargetFunctions();
 initProductDrawer({ onAdd: (product) => addToCart(product.id) });
 ```
 
-`skeleton` is optional: without it the waiting cards are plain grey boxes.
+`skeleton` is optional: without it the waiting cards and pictures are plain grey boxes.
 
 Without a build step:
 
@@ -60,6 +60,9 @@ Without a build step:
   button waits while the site adds, then shows a tick — or a cross.
 - **Products from an address**, asked for only when the drawer first opens,
   with grey cards in the same places until they come. Or written in the page.
+- **Pictures come whole.** Each one's box shines until its file is there; one
+  that can't be had leaves the box plain. AVIF and smaller sizes, if the
+  address sends them.
 - **By itself, if you ask:** after a while *and* once enough of the page has
   been read, once a visit; closed, not again for a week. Never on a phone,
   over another window, while something is typed, or in the checkout.
@@ -125,6 +128,13 @@ the drawer's name — any one word, without a `-`:
                     "name": "Relaxed Padded Jacket, Navy",
                     "url": "/relaxed-padded-jacket-navy",
                     "image": "/images/relaxed-padded-jacket-navy.jpg",
+                    "srcset": "/images/relaxed-padded-jacket-navy-240.jpg 240w, /images/relaxed-padded-jacket-navy.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "/images/relaxed-padded-jacket-navy-240.avif 240w, /images/relaxed-padded-jacket-navy.avif 400w"
+                        }
+                    ],
                     "price": "1.849,90 TL",
                     "was": "2.999,90 TL",
                     "badge": "-38%"
@@ -146,6 +156,9 @@ the drawer's name — any one word, without a `-`:
 | --- | --- |
 | `id`, `name` | Given back to `onAdd` |
 | `url`, `image`, `alt` | The name is beside the picture, so `alt` is empty unless given |
+| `srcset` | Optional: the picture in its sizes, so a phone takes the small one |
+| `sources` | Optional: lighter formats, each `type`, `srcset` and, if need be, `media`: a `<picture>`'s `<source>`s |
+| `sizes` | How wide it is shown. A card's own width, `(min-width: 48rem) 10rem, 38vw`: give it if you change `--pg-product-drawer-card` or the drawer's width |
 | `price`, `was`, `badge` | As they should read: the site knows its currency, its rounding and its tax |
 | `add` | `false`: no add to cart on this one |
 
@@ -183,7 +196,9 @@ Leave `-src` out and write the shelves into the middle floor:
 ```
 
 The static example has it whole, svgs too. `onAdd` gets the product read from
-its card, its `id` from the button's `value`.
+its card, its `id` from the button's `value`. The pictures are yours here:
+`<picture>`, and [`@plusguard/image`](https://github.com/omisilli/image) for
+the grey until they come.
 
 ## Add to cart
 
@@ -298,7 +313,8 @@ Elsewhere:
 
 Written by the package, for your CSS: `-state` on the drawer (`loading`,
 `ready`, `empty`, `failed`) and on an add button (`busy`, `added`,
-`notadded`); `-fits` on a shelf whose cards all fit; `-dragging` on a row.
+`notadded`); `-image` on a picture's box from the address (`waiting`, `failed`,
+or empty: there); `-fits` on a shelf whose cards all fit; `-dragging` on a row.
 
 ## From code
 
@@ -359,8 +375,28 @@ components, are in [`examples/react/Example.tsx`](examples/react/Example.tsx).
 [`examples/static/index.html`](examples/static/index.html) and the same page
 in React, with a switch for each setting: the side, the language, the
 products (an address, a slow one, one that fails, one with none, written in
-the page), the cart (works, fails, asks for a size), Lenis, opening by itself,
+the page), their pictures (there, can't be had), the cart (works, fails, asks for a size), Lenis, opening by itself,
 the tab's sway. The pictures are Abluka's.
+
+## In practice, with our other packages
+
+The same page as we would build it on a site:
+[`examples/in-practice/static`](examples/in-practice/static/index.html),
+[`examples/in-practice/react`](examples/in-practice/react/Example.tsx), and
+the look they share, [`example.css`](examples/in-practice/example.css).
+
+| Package                   | Does there                                                                |
+| ------------------------- | ------------------------------------------------------------------------- |
+| target-functions, sidebar | Open and close the drawer; where it comes from, and its floors            |
+| skeleton                  | A shine over each picture's box; the drawer's cards until they come       |
+| image                     | The shop's pictures: grey until the file is there, and so if it fails     |
+| loading-progress          | The line at the top: the page opened, the drawer asking for its products  |
+| scrollbar, Lenis          | The page's scroll and its bar, and a bar in the drawer; can be left out   |
+
+The shop's words are never grey: they are in the page's HTML, as a search
+engine reads them. The line runs over the drawer while its `-state` is
+`loading` and it is open; closed before that, it ends. The box at the top left
+is the demo's: how long the made-up server takes.
 
 ## Licence
 

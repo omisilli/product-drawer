@@ -179,23 +179,58 @@ function shelvesOf(data) {
         .map((shelf) => ({ ...shelf, products: shelf.products.filter((p) => p && typeof p.name === "string") }))
         .filter((shelf) => shelf.products.length);
 }
+/* As wide as a card is, without a setting: 42% of the drawer. */
+const SIZES = "(min-width: 48rem) 10rem, 38vw";
+/* The box shines until the picture is there, whole; one that can't be had
+   leaves it plain. */
+function pictureOf(product) {
+    const box = part("span", "image");
+    box.className = "pg-imageGroup";
+    if (!product.image)
+        return box;
+    const img = document.createElement("img");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.alt = product.alt ?? "";
+    img.draggable = false;
+    const sizes = product.sizes ?? SIZES;
+    const sources = (product.sources ?? []).map(({ type, media, srcset }) => {
+        const source = document.createElement("source");
+        if (type)
+            source.type = type;
+        if (media)
+            source.media = media;
+        source.sizes = sizes;
+        source.srcset = srcset;
+        return source;
+    });
+    if (sources.length) {
+        const picture = document.createElement("picture");
+        picture.append(...sources, img);
+        box.append(picture);
+    }
+    else
+        box.append(img);
+    const now = (state) => {
+        box.setAttribute(`${ATTR}-image`, state);
+        box.toggleAttribute("data-pg-skeleton", state === "waiting");
+    };
+    now("waiting");
+    img.addEventListener("load", () => now(""));
+    img.addEventListener("error", () => now("failed"));
+    if (product.srcset) {
+        img.sizes = sizes;
+        img.srcset = product.srcset;
+    }
+    img.src = product.image;
+    return box;
+}
 function cardOf(panel, product, adds) {
     const card = part("li", "card");
     const link = part(product.url ? "a" : "div", "link");
     if (product.url)
         link.href = product.url;
-    const box = part("span", "image");
-    box.className = "pg-imageGroup";
-    if (product.image) {
-        const img = document.createElement("img");
-        img.loading = "lazy";
-        img.decoding = "async";
-        img.alt = product.alt ?? "";
-        img.draggable = false;
-        img.src = product.image;
-        box.append(img);
-    }
-    link.append(box);
+    link.append(pictureOf(product));
     if (product.badge) {
         const badge = part("span", "badge");
         badge.textContent = product.badge;
@@ -291,7 +326,7 @@ function greyShelves() {
             card.append(link);
             return card;
         }));
-        section.append(grey("note", "text"), grey("title", "text"), row);
+        section.append(grey("note", "text"), grey("title", "text"), row, grey("all", "text"));
         return section;
     });
 }
@@ -339,6 +374,14 @@ function press(panel, action) {
     button.click();
     button.remove();
 }
+/* aria-busy only while someone waits: nobody does for a closed drawer. */
+function busy(d) {
+    const place = d.panel.querySelector(`[${ATTR}-shelves]`);
+    if (d.open && setting(d.panel, "state") === "loading")
+        place?.setAttribute("aria-busy", "true");
+    else
+        place?.removeAttribute("aria-busy");
+}
 async function load(d) {
     const src = setting(d.panel, "src");
     const place = d.panel.querySelector(`[${ATTR}-shelves]`);
@@ -347,7 +390,7 @@ async function load(d) {
     d.asked = true;
     const mine = ++d.turn;
     d.panel.setAttribute(`${ATTR}-state`, "loading");
-    place.setAttribute("aria-busy", "true");
+    busy(d);
     place.replaceChildren(...greyShelves());
     let state = "ready";
     let shelves = null;
@@ -381,8 +424,8 @@ async function load(d) {
         place.replaceChildren(words, again);
         d.said.textContent = words.textContent;
     }
-    place.removeAttribute("aria-busy");
     d.panel.setAttribute(`${ATTR}-state`, state);
+    busy(d);
     measureAll(d.panel);
 }
 const measureAll = (panel) => panel.querySelectorAll(`[${ATTR}-row]`).forEach(measure);
@@ -397,9 +440,11 @@ function changed(d) {
         d.panel.setAttribute("aria-modal", "true");
         remember({ opened: true });
         load(d);
+        busy(d);
         measureAll(d.panel);
     }
     else {
+        busy(d);
         d.panel.removeAttribute("aria-modal");
         d.said.textContent = "";
         if (d.opener === "itself") {
@@ -547,6 +592,10 @@ export function refreshProductDrawer(name) {
     if (!d)
         return;
     d.asked = false;
+    // An answer still on its way is to the older question: let go.
+    d.turn += 1;
+    d.panel.removeAttribute(`${ATTR}-state`);
+    busy(d);
     if (d.open)
         load(d);
 }

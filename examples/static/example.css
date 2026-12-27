@@ -88,9 +88,12 @@ code {
     display: flex;
     overflow: hidden;
     aspect-ratio: 2 / 3;
-    background: var(--line);
+}
+.pg-imageGroup > picture {
+    display: contents;
 }
 .pg-imageGroup img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -200,6 +203,7 @@ section > p,
 }
 .clothes .pg-imageGroup {
     border-radius: 0.75rem;
+    background: var(--line);
 }
 .clothes small {
     color: var(--muted);

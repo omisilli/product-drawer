@@ -133,6 +133,9 @@ function Icon({ name }: { name: keyof typeof ICONS }) {
     );
 }
 
+/* How wide a card is: 42% of the drawer. */
+const CARD = "(min-width: 48rem) 10rem, 38vw";
+
 /*
  * A shelf rendered by React — a server component's products, there from the
  * first paint of the drawer. The same markup the package writes.
@@ -153,7 +156,12 @@ export function Shelf({ title, products, count = products.length, note, url }: D
                     <li key={p.id} data-pg-product-drawer-card="">
                         <a data-pg-product-drawer-link="" href={p.url}>
                             <span data-pg-product-drawer-image="" className="pg-imageGroup">
-                                <img src={p.image} alt={p.alt ?? ""} loading="lazy" />
+                                <picture>
+                                    {p.sources?.map(({ srcset, ...source }) => (
+                                        <source key={srcset} {...source} srcSet={srcset} sizes={p.sizes ?? CARD} />
+                                    ))}
+                                    <img src={p.image} srcSet={p.srcset} sizes={p.sizes ?? CARD} alt={p.alt ?? ""} loading="lazy" />
+                                </picture>
                             </span>
                             {p.badge && <span data-pg-product-drawer-badge="">{p.badge}</span>}
                             <span data-pg-product-drawer-name="">{p.name}</span>
@@ -178,8 +186,12 @@ export function Shelf({ title, products, count = products.length, note, url }: D
 
 /* ---------- The shop: what a site's API sends ---------- */
 
-const REPO = "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/";
+const REPO = "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/";
 const picture = (id: string) => `${REPO}images/${id}.jpg`;
+/* Each picture 240 and 400 wide, as JPEG and as AVIF. */
+const srcset = (id: string, ext: string) => `${REPO}images/${id}-240.${ext} 240w, ${REPO}images/${id}.${ext} 400w`;
+
+const SHOP = "(min-width: 64rem) 14.5rem, (min-width: 48rem) 30vw, 46vw";
 
 type Item = { id: string; name: string; price: string; was?: string; badge?: string };
 const CLOTHES: Item[] = [
@@ -196,7 +208,13 @@ const CLOTHES: Item[] = [
     { id: "square-belt", name: "Slim Square-Buckle Belt, Black", price: "249,90 TL" },
     { id: "link-bracelet", name: "Steel Cord Bracelet, Silver", price: "399,90 TL" },
 ];
-const product = (item: Item): DrawerProduct => ({ ...item, url: `?product=${item.id}`, image: picture(item.id) });
+const product = (item: Item): DrawerProduct => ({
+    ...item,
+    url: `?product=${item.id}`,
+    image: picture(item.id),
+    srcset: srcset(item.id, "jpg"),
+    sources: [{ type: "image/avif", srcset: srcset(item.id, "avif") }],
+});
 const SALE: DrawerShelf = {
     title: "On sale",
     count: 13,
@@ -210,21 +228,24 @@ const SALE: DrawerShelf = {
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
-/* The example's own: an address ending in ?slow takes 3 seconds. */
-function useSlowAddress() {
+/* The example's own: an address ending in ?slow takes 3 seconds; missing: another name
+   on every picture's file. */
+function useMadeUpAddress(missing: boolean) {
     useEffect(() => {
         const real = window.fetch;
         window.fetch = async (address, ...rest) => {
             if (String(address).endsWith("?slow")) await wait(3000);
-            return real(address, ...rest);
+            const answer = await real(address, ...rest);
+            if (!missing) return answer;
+            return new Response((await answer.text()).replaceAll("/images/", "/images/missing-"), answer);
         };
         return () => {
             window.fetch = real;
         };
-    }, []);
+    }, [missing]);
 }
 
-const START = { side: "", lang: "en", products: "address", cart: "works", scroll: "browser", auto: "", nudge: "" };
+const START = { side: "", lang: "en", products: "address", pictures: "there", cart: "works", scroll: "browser", auto: "", nudge: "" };
 type Chosen = typeof START;
 
 function Choice({ label, name, chosen, choose, options }: { label: string; name: keyof Chosen; chosen: Chosen; choose: (name: keyof Chosen, value: string) => void; options: [string, string][] }) {
@@ -247,7 +268,14 @@ export default function Example() {
     const choose = (name: keyof Chosen, value: string) => keep(JSON.stringify({ ...chosen, [name]: value }));
     const [inCart, setInCart] = useState(0);
     const [status, setStatus] = useState("Not opened in this visit.");
-    useSlowAddress();
+    useMadeUpAddress(chosen.pictures === "missing");
+    // The same address, answered otherwise: asked again. Not on the first time.
+    const pictures = useRef(chosen.pictures);
+    useEffect(() => {
+        if (pictures.current === chosen.pictures) return;
+        pictures.current = chosen.pictures;
+        refreshProductDrawer();
+    }, [chosen.pictures]);
 
     // The site's own cart: a promise keeps the button busy.
     const onAdd = useCallback(
@@ -322,7 +350,7 @@ export default function Example() {
                     <p>
                         On a phone it comes from the bottom; from 48rem on it floats at its side. The page behind stays
                         where it is; the ×, Escape and a press outside close it. The products are asked for when it
-                        first opens — grey cards until they come.
+                        first opens — grey cards until they come, and a shine on each picture until its file is there.
                     </p>
                     <Choice label="Side" name="side" chosen={chosen} choose={choose} options={[["", "Left"], ["right", "Right"]]} />
                     <Choice label="Language" name="lang" chosen={chosen} choose={choose} options={[["en", "English"], ["tr", "Türkçe"]]} />
@@ -333,6 +361,7 @@ export default function Example() {
                         choose={choose}
                         options={[["address", "From an address"], ["slow", "From a slow one: 3 s"], ["written", "Written in the page"], ["failing", "The address fails"], ["empty", "It has none"]]}
                     />
+                    <Choice label="Their pictures" name="pictures" chosen={chosen} choose={choose} options={[["there", "There"], ["missing", "Can't be had"]]} />
                     <Choice label="Add to cart" name="cart" chosen={chosen} choose={choose} options={[["works", "Works"], ["fails", "Fails"], ["size", "Asks for a size first"]]} />
                     <Choice label="Scrolling" name="scroll" chosen={chosen} choose={choose} options={[["browser", "The browser's own"], ["lenis", "With Lenis"]]} />
                     <div className="row">
@@ -381,7 +410,10 @@ export default function Example() {
                             <li key={c.id}>
                                 <a href={`?product=${c.id}`}>
                                     <span className="pg-imageGroup">
-                                        <img src={picture(c.id)} width={400} height={600} alt="" loading="lazy" />
+                                        <picture>
+                                            <source type="image/avif" srcSet={srcset(c.id, "avif")} sizes={SHOP} />
+                                            <img src={picture(c.id)} srcSet={srcset(c.id, "jpg")} sizes={SHOP} width={400} height={600} alt="" loading="lazy" />
+                                        </picture>
                                     </span>
                                     <span>
                                         {c.name}

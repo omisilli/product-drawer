@@ -9,35 +9,70 @@
                     "id": "pea-coat",
                     "name": "Oversized Double-Breasted Pea Coat, Black",
                     "url": "?product=pea-coat",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/pea-coat.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/pea-coat.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/pea-coat-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/pea-coat.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/pea-coat-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/pea-coat.avif 400w"
+                        }
+                    ],
                     "price": "2.299,90 TL"
                 },
                 {
                     "id": "baggy-trousers",
                     "name": "Baggy Fit Trousers, Black",
                     "url": "?product=baggy-trousers",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/baggy-trousers.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/baggy-trousers.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/baggy-trousers-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/baggy-trousers.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/baggy-trousers-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/baggy-trousers.avif 400w"
+                        }
+                    ],
                     "price": "1.299,90 TL"
                 },
                 {
                     "id": "wool-coat",
                     "name": "Oversized Italian Wool Coat, Black",
                     "url": "?product=wool-coat",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/wool-coat.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/wool-coat.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/wool-coat-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/wool-coat.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/wool-coat-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/wool-coat.avif 400w"
+                        }
+                    ],
                     "price": "2.199,90 TL"
                 },
                 {
                     "id": "henley-jumper",
                     "name": "Soft Henley Jumper, Ecru",
                     "url": "?product=henley-jumper",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/henley-jumper.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper.avif 400w"
+                        }
+                    ],
                     "price": "1.699,90 TL"
                 },
                 {
                     "id": "polo-jumper",
                     "name": "Oversized Embroidered Polo Jumper, Black",
                     "url": "?product=polo-jumper",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/polo-jumper.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper.avif 400w"
+                        }
+                    ],
                     "price": "1.499,90 TL"
                 }
             ]
@@ -51,7 +86,14 @@
                     "id": "relaxed-trousers-brown",
                     "name": "Elastic-Waist Baggy Trousers, Brown",
                     "url": "?product=relaxed-trousers-brown",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/relaxed-trousers-brown.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-brown.avif 400w"
+                        }
+                    ],
                     "price": "699,00 TL",
                     "was": "1.299,90 TL",
                     "badge": "-46%"
@@ -60,7 +102,14 @@
                     "id": "padded-jacket-navy",
                     "name": "Relaxed Padded Jacket, Navy",
                     "url": "?product=padded-jacket-navy",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-navy.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.avif 400w"
+                        }
+                    ],
                     "price": "1.849,90 TL",
                     "was": "2.999,90 TL",
                     "badge": "-38%"
@@ -69,7 +118,14 @@
                     "id": "relaxed-trousers-beige",
                     "name": "Elastic-Waist Baggy Trousers, Beige",
                     "url": "?product=relaxed-trousers-beige",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/relaxed-trousers-beige.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/relaxed-trousers-beige.avif 400w"
+                        }
+                    ],
                     "price": "699,00 TL",
                     "was": "1.299,90 TL",
                     "badge": "-46%"
@@ -78,7 +134,14 @@
                     "id": "padded-jacket-brown",
                     "name": "Relaxed Padded Jacket, Brown",
                     "url": "?product=padded-jacket-brown",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-brown.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.avif 400w"
+                        }
+                    ],
                     "price": "1.849,90 TL",
                     "was": "2.999,90 TL",
                     "badge": "-38%"
@@ -94,7 +157,14 @@
                     "id": "padded-jacket-brown",
                     "name": "Relaxed Padded Jacket, Brown",
                     "url": "?product=padded-jacket-brown",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-brown.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-brown.avif 400w"
+                        }
+                    ],
                     "price": "1.849,90 TL",
                     "was": "2.999,90 TL",
                     "badge": "-38%"
@@ -103,14 +173,28 @@
                     "id": "henley-jumper",
                     "name": "Soft Henley Jumper, Ecru",
                     "url": "?product=henley-jumper",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/henley-jumper.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/henley-jumper.avif 400w"
+                        }
+                    ],
                     "price": "1.699,90 TL"
                 },
                 {
                     "id": "padded-jacket-navy",
                     "name": "Relaxed Padded Jacket, Navy",
                     "url": "?product=padded-jacket-navy",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/padded-jacket-navy.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/padded-jacket-navy.avif 400w"
+                        }
+                    ],
                     "price": "1.849,90 TL",
                     "was": "2.999,90 TL",
                     "badge": "-38%"
@@ -119,7 +203,14 @@
                     "id": "polo-jumper",
                     "name": "Oversized Embroidered Polo Jumper, Black",
                     "url": "?product=polo-jumper",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/polo-jumper.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/polo-jumper.avif 400w"
+                        }
+                    ],
                     "price": "1.499,90 TL"
                 }
             ]
@@ -133,21 +224,42 @@
                     "id": "chain-bracelet",
                     "name": "Fine Chain Bracelet, Silver",
                     "url": "?product=chain-bracelet",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/chain-bracelet.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/chain-bracelet.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/chain-bracelet-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/chain-bracelet.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/chain-bracelet-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/chain-bracelet.avif 400w"
+                        }
+                    ],
                     "price": "99,90 TL"
                 },
                 {
                     "id": "square-belt",
                     "name": "Slim Square-Buckle Belt, Black",
                     "url": "?product=square-belt",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/square-belt.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/square-belt.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/square-belt-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/square-belt.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/square-belt-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/square-belt.avif 400w"
+                        }
+                    ],
                     "price": "249,90 TL"
                 },
                 {
                     "id": "link-bracelet",
                     "name": "Steel Cord Bracelet, Silver",
                     "url": "?product=link-bracelet",
-                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.0.0/examples/images/link-bracelet.jpg",
+                    "image": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/link-bracelet.jpg",
+                    "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/link-bracelet-240.jpg 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/link-bracelet.jpg 400w",
+                    "sources": [
+                        {
+                            "type": "image/avif",
+                            "srcset": "https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/link-bracelet-240.avif 240w, https://cdn.jsdelivr.net/gh/omisilli/product-drawer@v1.1.0/examples/images/link-bracelet.avif 400w"
+                        }
+                    ],
                     "price": "399,90 TL"
                 }
             ]

@@ -4,6 +4,16 @@ export type DrawerProduct = {
     name: string;
     url?: string;
     image?: string;
+    /** The same picture in its sizes, as an <img>'s: "coat-240.jpg 240w, coat.jpg 400w". */
+    srcset?: string;
+    /** And in lighter formats: the first the browser knows is taken. */
+    sources?: {
+        type?: string;
+        media?: string;
+        srcset: string;
+    }[];
+    /** How wide it is shown. The cards' own width unless --pg-product-drawer-card is changed. */
+    sizes?: string;
     /** The picture's words. The name is beside it: none by default. */
     alt?: string;
     /** As the site writes it: "2.299,90 TL". */

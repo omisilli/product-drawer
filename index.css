@@ -235,12 +235,22 @@
 [data-pg-product-drawer] [data-pg-product-drawer-image]:not([data-pg-skeleton]) {
     background: var(--_soft);
 }
-[data-pg-product-drawer] [data-pg-product-drawer-image] > img {
+[data-pg-product-drawer] [data-pg-product-drawer-image] > picture {
+    display: contents;
+}
+[data-pg-product-drawer] [data-pg-product-drawer-image] > :is(img, picture > img) {
     display: block;
     width: 100%;
     height: 100%;
     max-width: none;
     object-fit: cover;
+}
+/* Whole, or not at all: neither drawn line by line nor a broken picture's mark. */
+[data-pg-product-drawer-image]:is([data-pg-product-drawer-image="waiting"], [data-pg-product-drawer-image="failed"]) img {
+    opacity: 0;
+}
+[data-pg-product-drawer-image=""] img {
+    transition: opacity 0.2s;
 }
 [data-pg-product-drawer-badge] {
     position: absolute;
@@ -371,7 +381,7 @@
     }
 }
 /* Without skeleton's stylesheet: plain grey, in the same places. */
-:where([data-pg-product-drawer-shelf="waiting"] [data-pg-skeleton]) {
+:where([data-pg-product-drawer-shelf="waiting"], [data-pg-product-drawer-card]) :where([data-pg-skeleton]) {
     display: block;
     min-height: 1lh;
     background-color: rgb(127 127 127 / 0.15);
@@ -386,6 +396,13 @@
 }
 [data-pg-product-drawer-shelf="waiting"] [data-pg-product-drawer-name] {
     --pg-skeleton-lines: 2;
+}
+/* As tall as the link that comes in its place. */
+[data-pg-product-drawer] [data-pg-product-drawer-shelf="waiting"] > [data-pg-product-drawer-all] {
+    width: 3.25rem;
+    margin-block: 0.875rem 0.375rem;
+    padding: 0;
+    --pg-skeleton-last: 100%;
 }
 [data-pg-product-drawer-message] {
     margin: 0;
