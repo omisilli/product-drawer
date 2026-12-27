@@ -1,6 +1,6 @@
 {
     "name": "@plusguard/product-drawer",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "A product drawer for online stores: a tab at the edge of the screen opens shelves to swipe — best sellers, sale, new in, complete the look — with add to cart on each card. Opens by itself only if you ask: after a while and a scroll, once a visit. Your store's own products.",
     "type": "module",
     "main": "./dist/index.js",
