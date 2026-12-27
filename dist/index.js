@@ -52,7 +52,7 @@
  * The tab sways once a visit, -nudge seconds in (8; "none": never), unless
  * the drawer has been open.
  */
-export const VERSION = "1.1.0";
+export const VERSION = "1.1.1";
 const ATTR = "data-pg-product-drawer";
 const VISIT = "pg-product-drawer-visit";
 const CLOSED = "pg-product-drawer-closed";
