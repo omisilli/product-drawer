@@ -33,11 +33,11 @@ Without a build step:
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/target-functions@3.3.2/index.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/sidebar@1.1.0/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/sidebar@1.2.0/index.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/skeleton@2.0.3/index.css" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@plusguard/product-drawer@1.1.1/index.css" />
 <script type="module">
-    import { initSidebar } from "https://cdn.jsdelivr.net/npm/@plusguard/sidebar@1.1.0/dist/index.js";
+    import { initSidebar } from "https://cdn.jsdelivr.net/npm/@plusguard/sidebar@1.2.0/dist/index.js";
     import { initTargetFunctions } from "https://cdn.jsdelivr.net/npm/@plusguard/target-functions@3.3.2/dist/index.js";
     import { initProductDrawer } from "https://cdn.jsdelivr.net/npm/@plusguard/product-drawer@1.1.1/dist/index.js";
     initSidebar();
