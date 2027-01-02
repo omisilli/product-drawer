@@ -1,4 +1,4 @@
-export declare const VERSION = "1.1.1";
+export declare const VERSION = "1.1.2";
 export type DrawerProduct = {
     id: string | number;
     name: string;
